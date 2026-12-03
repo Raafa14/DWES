@@ -26,6 +26,7 @@ if (isset($_POST['enviar'])) {
     </style>
 </head>
 <body>
+    
     <form action="" method="post">
         Introduce el fichero para archivo 1 (Sin .txt): <br>
         <input type="text" name="origen1" required><br>
