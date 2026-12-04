@@ -17,9 +17,23 @@ if (isset($_POST['enviar'])) {
 
 if (isset($_POST['grabar'])) {
     if (file_exists("mascotas.txt")) {
-        $contenido = fopen("mascotas.txt", "r");
-        if (!str_contains($contenido, $fechaHoy)) {
-            
+        $textoArchivo = file_get_contents("mascotas.txt");
+        $contenido = fopen("mascotas.txt", "a");
+        if (!str_contains($textoArchivo, $fechaHoy)) {
+            fwrite($contenido,"\n" . $fechaHoy . PHP_EOL);
+            foreach($_SESSION['mascotas'] as $nombre => $datos) {
+                fwrite($contenido, $nombre . "-");
+                fwrite($contenido, $datos['tipo'] . "-");
+                fwrite($contenido, $datos['edad'] . PHP_EOL);
+            };
+            fclose($contenido);
+        } else {
+            foreach($_SESSION['mascotas'] as $nombre => $datos) {
+                fwrite($contenido, $nombre . "-");
+                fwrite($contenido, $datos['tipo'] . "-");
+                fwrite($contenido, $datos['edad'] . PHP_EOL);
+            };
+            fclose($contenido);
         }
     }
 }
