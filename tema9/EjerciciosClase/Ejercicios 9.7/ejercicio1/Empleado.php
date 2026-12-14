@@ -30,7 +30,9 @@ public function asigna($nombre, $sueldo) {
 
 public function imprimirNombre() {
     if ($this->sueldo > 3000) {
-        echo "Debes pagar impuestos rata";
+        echo $this->nombre . ", Debes pagar impuestos rata";
+    } else {
+        echo $this->nombre . ", No paga impuestos";
     }
 }
 
