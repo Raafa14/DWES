@@ -15,6 +15,14 @@ if (isset($_POST['subir']) && isset($_POST['indice'])) {
     }
 }
 
+if (isset($_POST['bajar']) && isset($_POST['indice'])) {
+    $i = (int)$_POST['indice'];
+    if (isset($_SESSION['empleados'][$i])) {
+        $emp = $_SESSION['empleados'][$i];
+        $emp->asigna($emp->getNombre(), $emp->getSueldo() - 100);
+    }
+}
+
 // Botón Eliminar
 if (isset($_POST['eliminar']) && isset($_POST['indice'])) {
     $i = (int)$_POST['indice'];
@@ -23,6 +31,17 @@ if (isset($_POST['eliminar']) && isset($_POST['indice'])) {
         $_SESSION['empleados'] = array_values($_SESSION['empleados']);
     }
 }
+
+if (isset($_POST['guardar'])) {
+    $archivo = fopen(__DIR__ . '/empleados.txt', 'w');
+    $contenido = '';
+    foreach($_SESSION['empleados'] as $i => $empleado) {
+        $contenido = $empleado->getNombre() . " | " . $empleado->getSueldo() . PHP_EOL;
+        fwrite($archivo, $contenido);
+    }
+    fclose($archivo);
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -61,6 +80,7 @@ if (isset($_POST['eliminar']) && isset($_POST['indice'])) {
                     <form action="" method="post">
                         <input type="hidden" name="indice" value="<?= $i ?>">
                         <input type="submit" name="subir" value="Añadir 100€">
+                        <input type="submit" name="bajar" value="Retirar 100€">
                         <input type="submit" name="eliminar" value="Eliminar">
                     </form>
                 </td>
@@ -71,5 +91,8 @@ if (isset($_POST['eliminar']) && isset($_POST['indice'])) {
 
     <br>
     <a href="index.php"><button type="button">Volver</button></a>
+    <form action="" method="post">
+        <input type="submit" name="guardar" value="Guardar en empleados.txt">
+    </form>
 </body>
 </html>

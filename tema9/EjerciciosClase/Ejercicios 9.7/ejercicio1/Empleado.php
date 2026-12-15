@@ -24,7 +24,11 @@ public function getSueldo() {
 
 public function asigna($nombre, $sueldo) {
     if ($nombre === $this->nombre) {
-        $this->sueldo = $sueldo;
+        if ($this->sueldo < 0) {
+            $this->sueldo = 0;
+        } else {
+            $this->sueldo = $sueldo;
+        }
     }
 }
 
