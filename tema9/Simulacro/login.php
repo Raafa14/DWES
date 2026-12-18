@@ -1,7 +1,7 @@
 <?php
 session_start();
 $error = '';
-if (isset($_SESSION['usuarios'])) {
+if (isset($_SESSION['usuario'])) {
     header('Location: principal.php');
     exit;
 }

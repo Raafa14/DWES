@@ -2,6 +2,11 @@
 require_once __DIR__ . "/Nota.php";
 session_start();
 
+if (!isset($_SESSION['usuario'])) {
+    header('Location: login.php');
+    exit;
+}
+
 if (isset($_SESSION['ultima']) && isset($_SESSION['fecha'])) {
     Nota::setUltima($_SESSION['ultima']);
     Nota::setFecha($_SESSION['fecha']);
